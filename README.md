@@ -16,6 +16,8 @@ The Lucky redirect is inspired by [Qria's userscript](https://greasyfork.org/en/
 
 Each script checks its copy on GitHub's `main` branch for a higher `@version`. To install available updates automatically, enable **Automatic installation** in Tampermonkey's update settings. Use **Check for userscript updates** in the extension menu to check immediately.
 
+Use UTC release timestamps in `YYYY-MM-DD_HH-mm` format. Increase the timestamp on each script you publish.
+
 ## Testing edits in Brave
 
 1. Keep a local checkout of this repository and edit the file in `scripts/` with Codex or your editor.

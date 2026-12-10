@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google: I'm Feeling Lucky
 // @namespace    https://mccannex.net/
-// @version      0.3
+// @version      2026-12-10_22-01
 // @description  Follow the destination shown on Google’s Redirect Notice.
 // @author       mccannex
 // @match        https://www.google.com/url*

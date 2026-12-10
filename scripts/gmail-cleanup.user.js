@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gmail Cleanup
 // @namespace    https://mccannex.net/
-// @version      0.3
+// @version      2026-12-10_22-01
 // @description  Improve inbox legibility and simplify the label menu.
 // @author       You
 // @match        https://mail.google.com/mail/u/*

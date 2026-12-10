@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google Calendar display tweak
 // @namespace    https://mccannex.net/
-// @version      0.2
+// @version      2026-12-10_22-01
 // @description  Shade the weekend columns in Google Calendar.
 // @author       MCCANNEX
 // @match        https://calendar.google.com/calendar/*

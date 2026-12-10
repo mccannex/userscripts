@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Timeout Bypass
 // @namespace    https://mccannex.net
-// @version      1.3
+// @version      2026-12-10_22-01
 // @description  Confirm YouTube’s still-watching prompt on video pages.
 // @author       ME
 // @match        https://www.youtube.com/*

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Interface Cleanup
 // @namespace    https://mccannex.net
-// @version      2026-12-10
+// @version      2026-12-10_22-01
 // @description  Simplify the expanded YouTube sidebar.
 // @author       You
 // @match        https://www.youtube.com/*
