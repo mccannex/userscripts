@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Timeout Bypass
 // @namespace    https://mccannex.net
-// @version      1.2
+// @version      1.3
 // @description  Confirm YouTube’s still-watching prompt on video pages.
 // @author       ME
 // @match        https://www.youtube.com/*
@@ -21,6 +21,36 @@
         'Still watching? Video will pause soon',
     ];
     const handled = new WeakMap();
+    const badge = document.createElement('span');
+    badge.id = 'yt-timeout-bypass-loaded';
+    badge.style.cssText = `
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-inline-start: 8px;
+        padding: 3px 8px;
+        border: 1px solid #496356;
+        border-radius: 999px;
+        background-color: #173026;
+        color: #f1fff6;
+        font: 500 12px/1.3 system-ui, sans-serif;
+        white-space: nowrap;
+    `;
+
+    const checkmark = document.createElement('span');
+    checkmark.textContent = '✓';
+    checkmark.setAttribute('aria-hidden', 'true');
+    checkmark.style.color = '#75e7a5';
+    badge.append(checkmark, 'Timeout Bypass Loaded');
+
+    function updateBadge() {
+        if (location.pathname !== '/watch') {
+            badge.remove();
+            return;
+        }
+
+        if (!badge.isConnected) document.querySelector('ytd-masthead #start')?.append(badge);
+    }
 
     function confirmPlayback() {
         if (location.pathname !== '/watch') return;
@@ -51,12 +81,16 @@
         scheduled = true;
         setTimeout(() => {
             scheduled = false;
+            updateBadge();
             confirmPlayback();
         }, 100);
     }
 
     const relevant = 'yt-confirm-dialog-renderer, tp-yt-paper-dialog, ytd-popup-container';
     new MutationObserver(records => {
+        if (!badge.isConnected && location.pathname === '/watch' &&
+            records.some(record => record.type === 'childList')) scheduleCheck();
+
         if (records.some(record => {
             const target = record.target.nodeType === Node.ELEMENT_NODE
                 ? record.target

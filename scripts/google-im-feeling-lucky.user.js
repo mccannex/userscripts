@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Google: I'm Feeling Lucky
 // @namespace    https://mccannex.net/
-// @version      0.2
+// @version      0.3
 // @description  Follow the destination shown on Google’s Redirect Notice.
 // @author       mccannex
-// @match        https://www.google.com/url
+// @match        https://www.google.com/url*
 // @grant        none
 // @noframes
 // @run-at       document-end
@@ -17,7 +17,7 @@
     'use strict';
 
     // Only continue from the informational notice and follow its displayed link.
-    if (document.title.trim() !== 'Redirect Notice') return;
+    if (location.pathname !== '/url' || document.title.trim() !== 'Redirect Notice') return;
 
     const destination = new URLSearchParams(location.search).get('q');
     if (!destination) return;
